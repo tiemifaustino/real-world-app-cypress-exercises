@@ -18,13 +18,14 @@ class SignUpPage {
     cy.visit('/signup');
   }
 
-  clickLinkSignUp() {
-    cy.get(this.selectorsList().signUpLink).click();
-  }
-
   checkSignUpPage() {
     cy.location('pathname').should('equal', '/signup');
     cy.get(this.selectorsList().signUpTitle).should('be.visible');
+  }
+
+  checkSignUpSuccessful() {
+    cy.get(this.selectorsList().submitButton).click();
+    cy.location('pathname').should('equal', '/signin');
   }
 
   fillForm(firstName, lastName, username) {
@@ -38,9 +39,8 @@ class SignUpPage {
     cy.get(this.selectorsList().confirmPassword).type(confirmPassword);
   }
 
-  checkSignUp() {
-    cy.get(this.selectorsList().submitButton).click();
-    cy.location('pathname').should('equal', '/signin');
+  clickLinkSignUp() {
+    cy.get(this.selectorsList().signUpLink).click();
   }
 
   checkErrorMessages() {

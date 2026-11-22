@@ -14,6 +14,7 @@ class TransactionPage {
         "[data-test='new-transaction-return-to-transactions']",
       createAnotherTransactionButton:
         "[data-test='new-transaction-create-another-transaction']",
+      alertBarError: "[data-test='alert-bar-error']",
     };
 
     return selectors;
@@ -33,23 +34,38 @@ class TransactionPage {
   }
 
   sendMoney(amount, description) {
-    cy.get(this.selectorsList().amountInput).type(amount);
+    const formattedAmount = Number(amount).toFixed(2);
+
+    cy.get(this.selectorsList().amountInput).type(formattedAmount);
     cy.get(this.selectorsList().descriptionInput).type(description);
     cy.get(this.selectorsList().submitPaymentButton).click();
   }
 
   verifySuccessfulSubmission(amount, description) {
+    const formattedAmount = Number(amount).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+
     cy.get(this.selectorsList().alertBarSuccess)
       .contains('Transaction Submitted!')
       .should('be.visible');
     cy.get(this.selectorsList().checkIcons).eq(2).should('be.visible');
     cy.get(this.selectorsList().confirmationPhrase)
-      .contains(`Paid $${amount}.00 for ${description}`)
+      .contains(`Paid $${formattedAmount} for ${description}`)
       .should('be.visible');
     cy.get(this.selectorsList().returnTransactionsButton).should('be.visible');
     cy.get(this.selectorsList().createAnotherTransactionButton).should(
       'be.visible'
     );
+  }
+
+  verifyInsufficientBalanceError() {
+    cy.get(this.selectorsList().alertBarError).should('be.visible');
+  }
+
+  verifyTransactionNotSubmitted() {
+    cy.get(this.selectorsList().alertBarSuccess).should('not.exist');
   }
 }
 

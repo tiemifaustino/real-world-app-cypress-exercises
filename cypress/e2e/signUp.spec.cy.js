@@ -20,7 +20,7 @@ describe('Exercise-1', () => {
       chance.string({ length: 5 })
     );
     signUpPage.fillPassword(userSuccess.password, userSuccess.password);
-    signUpPage.checkSignUp();
+    signUpPage.checkSignUpSuccessful();
   });
 
   it('CT-04	Exibição de mensagens de erro nos campos de preenchimento obrigatório do cadastro', () => {

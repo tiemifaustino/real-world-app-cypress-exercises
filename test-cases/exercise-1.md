@@ -68,7 +68,7 @@
 | Resultado esperado   | Usuário deve ser cadastrado com sucesso e redirecionado para a tela de login    |
 | Resultado encontrado | O mesmo que o resultado esperado                                                |
 | Status               | ✅ Passou                                                                       |
-| Suite de teste       | Cadastro de usuário                                                             |
+| Suite de teste       | Tela de Cadastro de usuário                                                     |
 | Ambiente de teste    | Web - Google Chrome 156.0.8078.80 (64 bits) - Windows 11                        |
 
 <br>
@@ -103,7 +103,7 @@
 |                      | e o botão `SIGN UP` deve permanecer desabilitado                                   |
 | Resultado encontrado | O mesmo que o resultado esperado                                                   |
 | Status               | ✅ Passou                                                                          |
-| Suite de teste       | Cadastro de usuário                                                                |
+| Suite de teste       | Tela de Cadastro de usuário                                                        |
 | Ambiente de teste    | Web - Google Chrome 156.0.8078.80 (64 bits) - Windows 11                           |
 
 <br>
@@ -127,7 +127,7 @@
 |                      | mensagem de erro do campo vazio deve ser exibida                                       |
 | Resultado encontrado | O mesmo que o resultado esperado                                                       |
 | Status               | ✅ Passou                                                                              |
-| Suite de teste       | Cadastro de usuário                                                                    |
+| Suite de teste       | Tela de Cadastro de usuário                                                            |
 | Ambiente de teste    | Web - Google Chrome 156.0.8078.80 (64 bits) - Windows 11                               |
 | Observações          | O passo a passo usa o campo `Confirm Password` como exemplo. O mesmo comportamento     |
 |                      | vale para os demais campos obrigatórios (`First Name`, `Last Name`, `Username` e       |

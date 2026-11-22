@@ -52,7 +52,7 @@ describe('CT-07 Enviar dinheiro com saldo insuficiente', () => {
     cy.request('POST', 'http://localhost:3001/testData/seed');
   });
 
-  it.only('Deve exibir mensagem de erro ao enviar dinheiro sem saldo suficiente', () => {
+  it('Deve exibir mensagem de erro ao enviar dinheiro sem saldo suficiente', () => {
     homePage.checkHomePage();
     homePage.getBalance().then((balanceBefore) => {
       expect(balanceBefore).to.equal(0);

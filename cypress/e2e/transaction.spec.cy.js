@@ -15,7 +15,7 @@ const onboardingPage = new OnboardingPage();
 const transactionHistoryPage = new TransactionHistoryPage();
 
 const { userSuccess } = userData;
-const { newBankData } = bankData;
+const { newBankData07, newBankData09 } = bankData;
 
 describe('CT-06 Enviar dinheiro com saldo suficiente', () => {
   beforeEach(() => {
@@ -47,7 +47,7 @@ describe('CT-07 Enviar dinheiro com saldo insuficiente', () => {
     signUpPage.fillPassword(userSuccess.password, userSuccess.password);
     signUpPage.checkSignUpSuccessful();
     loginPage.loginWithUser('usernamect07', userSuccess.password);
-    onboardingPage.createBankAccount(newBankData);
+    onboardingPage.createBankAccount(newBankData07);
   });
 
   afterEach(() => {
@@ -92,7 +92,24 @@ describe('CT-08 - Visualizar histórico de transações com sucesso', () => {
 });
 
 describe('CT-09 Tentar visualizar o histórico de transações sem transações anteriores', () => {
+  beforeEach(() => {
+    signUpPage.accessSignUpPage();
+    signUpPage.fillForm('Test CT-09', 'LastNameCT-09', 'usernamect09');
+    signUpPage.fillPassword(userSuccess.password, userSuccess.password);
+    signUpPage.checkSignUpSuccessful();
+    loginPage.loginWithUser('usernamect09', userSuccess.password);
+    onboardingPage.createBankAccount(newBankData09);
+  });
+
+  afterEach(() => {
+    cy.request('POST', 'http://localhost:3001/testData/seed');
+  });
+
   it('Deve exibir uma mensagem indicando que o usuário não possui transações anteriores', () => {
-    // Implemente os passos do caso de teste aqui
+    homePage.checkHomePage();
+    transactionHistoryPage.checkTabs();
+    transactionHistoryPage.accessPersonalTab();
+    transactionHistoryPage.checkPersonalTab();
+    transactionHistoryPage.checkEmptyTransactionList();
   });
 });

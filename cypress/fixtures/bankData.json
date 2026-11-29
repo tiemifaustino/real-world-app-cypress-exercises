@@ -1,6 +1,11 @@
 {
-  "newBankData": {
+  "newBankData07": {
     "bankName": "Bank Test CT-07",
+    "routingNumber": "123456789",
+    "accountNumber": "123456789"
+  },
+  "newBankData09": {
+    "bankName": "Bank Test CT-09",
     "routingNumber": "123456789",
     "accountNumber": "123456789"
   }

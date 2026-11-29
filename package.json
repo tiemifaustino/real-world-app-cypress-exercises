@@ -9,7 +9,7 @@
   "license": "ISC",
   "description": "Exercícios Cypress",
   "devDependencies": {
-    "cypress": "^15.21.1",
+    "cypress": "^16.4.0",
     "prettier": "^3.9.10"
   },
   "dependencies": {

@@ -12,6 +12,9 @@ class TransactionHistoryPage {
       descriptions: '.css-k5128g-MuiTypography-root',
       transactionList: "[data-test='transaction-list']",
       transactionListGrid: '.ReactVirtualized__Grid',
+      transactionEmptyList: "[data-test='empty-list-header']",
+      emptyCreateTransactionButton:
+        "[data-test='transaction-list-empty-create-transaction-button']",
     };
 
     return selectors;
@@ -79,6 +82,16 @@ class TransactionHistoryPage {
 
       expect([sender, receiver].join(' ')).to.contain(nome);
     });
+  }
+
+  checkEmptyTransactionList() {
+    cy.get(this.selectorsList().transactionItem).should('not.exist');
+    cy.get(this.selectorsList().transactionEmptyList)
+      .should('be.visible')
+      .and('contain', 'No Transactions');
+    cy.get(this.selectorsList().emptyCreateTransactionButton)
+      .should('be.visible')
+      .and('contain', 'Create A Transaction');
   }
 }
 

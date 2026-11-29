@@ -6,9 +6,14 @@ class HomePage {
       sideNavUsername: "[data-test='sidenav-username']",
       sideNavSignOut: "[data-test='sidenav-signout']",
       balance: "[data-test='sidenav-user-balance']",
+      homeItem: "[data-test='sidenav-home']",
     };
 
     return selectors;
+  }
+
+  accessHomePage() {
+    cy.get(this.selectorsList().homeItem).click();
   }
 
   checkHomePage() {

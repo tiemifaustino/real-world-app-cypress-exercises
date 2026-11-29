@@ -5,12 +5,14 @@ import userData from '../fixtures/userData.json';
 import bankData from '../fixtures/bankData.json';
 import SignUpPage from '../pages/signUpPage';
 import OnboardingPage from '../pages/onboardingPage';
+import TransactionHistoryPage from '../pages/transactionHistoryPage';
 
 const loginPage = new LoginPage();
 const homePage = new HomePage();
 const transactionPage = new TransactionPage();
 const signUpPage = new SignUpPage();
 const onboardingPage = new OnboardingPage();
+const transactionHistoryPage = new TransactionHistoryPage();
 
 const { userSuccess } = userData;
 const { newBankData } = bankData;
@@ -64,5 +66,33 @@ describe('CT-07 Enviar dinheiro com saldo insuficiente', () => {
       transactionPage.verifyInsufficientBalanceError();
       transactionPage.verifyTransactionNotSubmitted();
     });
+  });
+});
+
+describe('CT-08 - Visualizar histórico de transações com sucesso', () => {
+  beforeEach(() => {
+    loginPage.accessLoginPage();
+    loginPage.loginWithUser(userSuccess.username, userSuccess.password);
+  });
+
+  it('Deve exibir o histórico de transações de um usuário corretamente', () => {
+    homePage.checkHomePage();
+    transactionHistoryPage.checkTabs();
+    transactionHistoryPage.accessPersonalTab();
+    transactionHistoryPage.checkPersonalTab();
+    transactionHistoryPage.checkTransactionList();
+    transactionHistoryPage.checkTransactionItem();
+    transactionHistoryPage.checkUserParticipation(
+      userSuccess.firstName,
+      userSuccess.lastName
+    );
+    transactionHistoryPage.scrollTransactionList();
+    transactionHistoryPage.checkTransactionItem();
+  });
+});
+
+describe('CT-09 Tentar visualizar o histórico de transações sem transações anteriores', () => {
+  it('Deve exibir uma mensagem indicando que o usuário não possui transações anteriores', () => {
+    // Implemente os passos do caso de teste aqui
   });
 });
